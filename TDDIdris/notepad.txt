@@ -627,4 +627,8 @@ Functor InfList where는 어떻게 번역할까?
 - where 뒤에서 Functor가 요구하는 map 구현을 제공합니다.
 따라서 "Functor에 InfList를 구현한다"보다는 "InfList에 Functor를 구현한다"가 자연스럽습니다.
 #ex_11_1end
+
+#11.2.4start
+생성자의 인자 개수와 각 인자의 타입은 data 선언에서 결정됩니다.
+#11.2.4end
 -}
