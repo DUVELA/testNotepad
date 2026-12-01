@@ -631,4 +631,30 @@ Functor InfList where는 어떻게 번역할까?
 #11.2.4start
 생성자의 인자 개수와 각 인자의 타입은 data 선언에서 결정됩니다.
 #11.2.4end
+
+#11.2.5start
+someValue : Inf Integer
+someValue = Delay 10
+
+Inf Integer
+= Delayed Infinite Integer
+
+Delayed reason ty
+
+두 타입의 구조를 맞춰 보면:
+Delay가 만드는 타입	이미 요구된 타입
+Delayed reason ty	Delayed Infinite Integer
+reason				Infinite
+ty					Integer
+
+그러므로 Idris는 두 암묵적 인자를 추론할 수 있습니다.
+핵심은 Integer가 val : ty에서 결정되는 것이 아니라, 함수의 결과 타입과 사용되는 문맥에서 결정된다는 것입니다.
+이 구분을 이해하시면 Idris의 타입 추론을 읽을 때 큰 도움이 됩니다.
+
+그리고 "별로 한 건 없다"고 생각하지 않으셔도 됩니다.
+오늘은 다음 세 가지를 직접 확인하셨습니다.
+- 내부 타입 정의에서 암묵적 인자가 어떻게 결정되는지
+- do 표기법이 (>>=)와 (>>)로 연결된다는 것
+- Idris2에서 책의 코드를 적용할 때 추가 구현이 필요한 부분
+#11.2.5end
 -}
