@@ -682,5 +682,13 @@ Inf InfIO로 수정하니 에러가 사라짐.
 (>>) :  IO () -> Inf InfIO -> InfIO
 (>>) = Seq
 로 되어있다.
+
+(>>=) : IO a -> (a -> Inf InfIO) -> InfIO
+(>>=) = Do
+Do의 타입을 보면 다음과 같습니다.
+Do : IO a -> (a -> Inf InfIO) -> InfIO
+
+두 타입이 정확히 일치합니다.
+Idris에서 데이터 생성자는 값을 만드는 함수이기도 합니다. 따라서 Do를 그대로 (>>=)의 구현으로 지정할 수 있습니다.
 #11.2.5end
 -}
