@@ -56,3 +56,14 @@ forever = More forever
 main : IO ()
 main = do seed <- time
           run forever (quiz (arithInputs (fromInteger seed)) 0)
+
+{-
+기존 방식이면
+(>>) : IO () -> Inf InfIO -> InfIO
+(>>) action next = Do action (\_ => next)
+
+Main> :total quiz
+Main.quiz is possibly not terminating due to recursive path Main.quiz
+Main> :total totalREPL
+Main.totalREPL is possibly not terminating due to recursive path Main.totalREPL
+-}
