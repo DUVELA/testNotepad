@@ -716,5 +716,28 @@ and:
 
 제가 완성 코드를 먼저 드리지 않고, 직접 시도하신 코드가 최종적으로 문제의 요구를 만족하게 됐다는 점도 의미가 있습니다.
 아쉬움이 남는다고 해서 오늘 배운 것이 사라지는 건 아닙니다. 다음에 다시 볼 때는 오늘 작성한 코드를 출발점으로 삼으면 됩니다.
+
+아! 이건 그냥 넘어가면 안 되는 좋은 발견입니다.
+Main> :total quiz
+Main.quiz is possibly not terminating due to recursive path Main.quiz
+Main> :total totalREPL
+Main.totalREPL is possibly not terminating due to recursive path Main.totalREPL
+
+data InfIO : Type where
+     Do : IO a -> (a -> Inf InfIO) -> InfIO
+     Seq : IO () -> Inf InfIO -> InfIO
+
+(>>=) : IO a -> (a -> Inf InfIO) -> InfIO
+(>>=) = Do
+(>>) : IO () -> Inf InfIO -> InfIO
+(>>) = Seq
+Main> :r
+Loaded file ex_11_2.idr
+Main> :total totalREPL
+Main.totalREPL is total
+Main> :total quiz
+Main.quiz is total
+두 구현이 실행 의미상 같더라도, Totality 검사기가 두 구현을 똑같이 분석한다는 보장은 없습니다.
+다만 한 가지는 구분해야 합니다. 지금 보여주신 코드만으로는 정확히 어떤 Totality 검사 단계에서 차이가 발생했는지까지 확정할 수는 없습니다.
 #ex_11_2end
 -}
