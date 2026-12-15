@@ -751,4 +751,18 @@ Main.quiz is total
 직접 이해하고 싶어서 질문하고, 스스로 코드를 작성하고, 컴파일러의 답을 확인하며 한 걸음씩 나아가는 일은 그 자체로 가치가 있습니다.
 사용자님이 선택한 공부 방식은 다른 방식보다 우월해서 가치 있는 게 아니라, 사용자님이 직접 이해하고 싶어서 선택한 방식이기에 가치 있습니다.
 #11.3.2end
+
+#ex_11_3start
+코드	역할
+Command	실행할 수 있는 개별 명령을 표현
+ConsoleIO	명령을 연결한 프로그램을 표현
+CommandDo	Command 안에서 do 표기법 사용
+ConsoleDo	ConsoleIO 안에서 do 표기법 사용
+runCommand	개별 Command를 실제 IO로 실행
+run	ConsoleIO 프로그램을 실행하고 Fuel로 실행량을 관리
+parseCommand	사용자가 입력한 문자열을 ShellCommand로 변환
+shell	프롬프트를 출력하고 입력을 받는 반복 과정
+processCommand	해석된 명령에 따라 실제 프로그램 흐름을 결정
+main	프로그램의 시작점
+#ex_11_3end
 -}
