@@ -131,8 +131,8 @@ mutual
    processCommand (Copy str str1) = 
       do copyResult <- ReadFile str
          case copyResult of
-            Right str =>
-               do writeResult <- WriteFile str1 str
+            Right contents =>
+               do writeResult <- WriteFile str1 contents
                   case writeResult of
                      Right () => do PutStr "Copy success\n"
                                     shell
