@@ -764,5 +764,14 @@ parseCommand	사용자가 입력한 문자열을 ShellCommand로 변환
 shell	프롬프트를 출력하고 입력을 받는 반복 과정
 processCommand	해석된 명령에 따라 실제 프로그램 흐름을 결정
 main	프로그램의 시작점
+
+여기서-ReadFile str, Right str 지금은 ReadFile str, Right contents- str이 두 번 등장하지만 의미는 다릅니다.
+- ReadFile str의 str: 원본 파일 경로
+- Right str의 str: 원본 파일에서 읽어 온 내용
+이 설명과 
+
+ReadFile "source.txt"
+
+WriteFile "destination.txt" "Hello Idris2!"
 #ex_11_3end
 -}
