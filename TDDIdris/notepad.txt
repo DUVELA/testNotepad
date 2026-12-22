@@ -787,4 +787,41 @@ in
 
 책에서 mutable state라고 표현하는 것은 상태가 다음 단계로 진행한다는 관점에서 설명한 것입니다. 앞서 이야기했던 불변성과 모순되는 것은 아닙니다.
 #12.1.2end
+
+#12.1.3start
+물어본 질문.
+Main> :t let (x, y) = (10, 20); z = 30 in (x, y, z)
+Error: Can't find an implementation for Num Type.
+
+(Interactive):1:22--1:24
+ 1 | :t let (x, y) = (10, 20); z = 30 in (x, y, z)
+헤본 것
+Main> :t let (x, y) = (10, 20); z = 30 in x
+let (x, y) = (10, 20) in let z = 30 in x : ?delayTy [no locals in scope]
+Main> :t let (x, y) = (10, 20); z = 30 in z
+let (x, y) = (10, 20) in let z = 30 in z : ?delayTy [no locals in scope]
+Main> :t let (x, y) = (10, 20); z = 30 in y
+let (x, y) = (10, 20) in let z = 30 in y : ?delayTy [no locals in scope]
+Main> :t let (x, y) = (10, 20); z = 30 in (x, y)
+let (x, y) = (10, 20) in let z = 30 in (x, y) : ?delayTy [no locals in scope]
+
+Main> :t let (x, y) = (10, 20); z = 30 in (x, (y, z))
+Error: Can't find an implementation for Num Type.
+
+(Interactive):1:22--1:24
+ 1 | :t let (x, y) = (10, 20); z = 30 in (x, (y, z))
+                          ^^
+뭔가 점점 이상해짐을 느꼈고 chatGPT는 :
+다만 여기서 Idris2가 왜 Num Type 오류를 냈는지는 아직 확인되지 않았습니다. 지금 결과만으로 원인을 단정하지 않겠습니다.
+let 문법은 이 정도면 12.1.3으로 넘어가셔도 좋겠습니다. 앞서 확인한 이상한 Num Type 오류는 별개의 문제로 남겨두겠습니다.
+
+*State> runState (increase 5) 89
+((), 94) : ((), Nat)
+에 대해
+Main> runState 89 (increase 5)
+(94, ())
+evalState from Control.Monad.State now takes the stateType argument first.
+evalState도 마찬가지로 상태를 먼저 받도록 바뀌었다는 뜻입니다.
+앞으로 이 장에서 runState, evalState를 만날 때는 이 차이를 적용하시면 됩니다.
+#12.1.3end
 -}
