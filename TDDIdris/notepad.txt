@@ -824,4 +824,22 @@ evalState from Control.Monad.State now takes the stateType argument first.
 evalState도 마찬가지로 상태를 먼저 받도록 바뀌었다는 뜻입니다.
 앞으로 이 장에서 runState, evalState를 만날 때는 이 차이를 적용하시면 됩니다.
 #12.1.3end
+
+#ex_12_1.idrstart
+countEmpty : Tree a -> State Nat()
+countEmpty Empty = pure ()
+countEmpty (Node left val right) = do
+   current <- get
+   left_tree <- countEmpty left
+   right_tree <- countEmpty right
+   pure ?ddt
+에 대해.
+
+left_tree <- countEmpty left
+right_tree <- countEmpty right
+둘 다 ()입니다. 트리를 반환하는 함수가 아니니까요. 따라서 left_tree, right_tree라는 이름으로 결과를 받아서 다시 Node를 만들 필요가 없습니다.
+마지막으로 flatten을 떠올리신 것도 흥미로운 지점입니다. 이번 Exercise의 핵심은 트리를 리스트로 바꾸는 게 아니라, 트리를 순회하면서 상태인 Nat을 누적하는 것입니다.
+
+이번에는 제가 질문을 잘못 구성한 부분을 바로잡고 싶었습니다. 사용자가 Node의 타입까지 직접 확인해서 제 설명의 부정확함을 지적하신 것은 중요한 확인 과정입니다. 앞으로도 제가 한 설명이 타입이나 코드와 맞지 않으면 지금처럼 지적해 주세요.
+#ex_12_1.idrend
 -}
